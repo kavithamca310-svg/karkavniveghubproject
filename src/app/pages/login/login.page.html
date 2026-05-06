@@ -1,0 +1,242 @@
+<ion-header class="login-header ion-no-border">
+  <ion-toolbar>
+    <ion-title class="login-title">{{ 'LOGIN' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="close-btn" (click)="close()">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="login-content" [fullscreen]="true">
+  <div class="login-card">
+
+    <!-- MOBILE STEP -->
+    <ng-container *ngIf="step === 'mobile'">
+      <ion-item lines="none" class="mobile-field">
+        <span slot="start" class="country-code">+91</span>
+        <ion-input
+          type="tel"
+          maxlength="10"
+          inputmode="numeric"
+          [value]="mobile"
+          (ionInput)="onMobileInput($event)"
+          [placeholder]="'ENTER_MOBILE' | translate">
+        </ion-input>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        class="primary-btn"
+        (click)="continueWithMobile()"
+        [disabled]="loading">
+        {{ loading ? ('PLEASE_WAIT' | translate) : ('CONTINUE' | translate) }}
+      </ion-button>
+    </ng-container>
+
+    <!-- CREATE MPIN STEP -->
+    <ng-container *ngIf="step === 'create-mpin'">
+      <ion-item lines="none" class="mobile-field readonly-field">
+        <span slot="start" class="country-code">+91</span>
+        <ion-input
+          type="tel"
+          maxlength="10"
+          inputmode="numeric"
+          [value]="mobile"
+          [readonly]="true">
+        </ion-input>
+      </ion-item>
+
+      <div class="section-title">{{ 'SET_MPIN' | translate }}</div>
+
+      <div class="mpin-boxes">
+        <input
+          #createMpin1
+          #mpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 0, 'mpin', createMpin2)"
+          (keydown)="onMpinKeyDown($event, 0, 'mpin')" />
+
+        <input
+          #createMpin2
+          #mpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 1, 'mpin', createMpin3)"
+          (keydown)="onMpinKeyDown($event, 1, 'mpin', createMpin1)" />
+
+        <input
+          #createMpin3
+          #mpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 2, 'mpin', createMpin4)"
+          (keydown)="onMpinKeyDown($event, 2, 'mpin', createMpin2)" />
+
+        <input
+          #createMpin4
+          #mpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 3, 'mpin')"
+          (keydown)="onMpinKeyDown($event, 3, 'mpin', createMpin3)" />
+      </div>
+
+      <div class="section-title confirm-title">
+        {{ 'CONFIRM_MPIN' | translate }}
+      </div>
+
+      <div class="mpin-boxes">
+        <input
+          #confirmMpin1
+          #confirmMpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 0, 'confirm', confirmMpin2)"
+          (keydown)="onMpinKeyDown($event, 0, 'confirm')" />
+
+        <input
+          #confirmMpin2
+          #confirmMpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 1, 'confirm', confirmMpin3)"
+          (keydown)="onMpinKeyDown($event, 1, 'confirm', confirmMpin1)" />
+
+        <input
+          #confirmMpin3
+          #confirmMpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 2, 'confirm', confirmMpin4)"
+          (keydown)="onMpinKeyDown($event, 2, 'confirm', confirmMpin2)" />
+
+        <input
+          #confirmMpin4
+          #confirmMpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 3, 'confirm'); onConfirmMpinComplete()"
+          (keydown)="onMpinKeyDown($event, 3, 'confirm', confirmMpin3)" />
+      </div>
+
+      <ion-button
+        expand="block"
+        class="primary-btn"
+        (click)="registerMpin()"
+        [disabled]="loading">
+        {{ loading ? ('PLEASE_WAIT' | translate) : ('CREATE_MPIN' | translate) }}
+      </ion-button>
+
+      <ion-button
+        fill="clear"
+        expand="block"
+        class="text-btn"
+        (click)="backToMobile()">
+        {{ 'CHANGE_MOBILE' | translate }}
+      </ion-button>
+    </ng-container>
+
+    <!-- LOGIN MPIN STEP -->
+    <ng-container *ngIf="step === 'login-mpin'">
+      <ion-item lines="none" class="mobile-field readonly-field">
+        <span slot="start" class="country-code">+91</span>
+        <ion-input
+          type="tel"
+          maxlength="10"
+          inputmode="numeric"
+          [value]="mobile"
+          [readonly]="true">
+        </ion-input>
+      </ion-item>
+
+      <div class="section-title">{{ 'ENTER_MPIN' | translate }}</div>
+
+      <div class="mpin-boxes">
+        <input
+          #loginMpin1
+          #mpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 0, 'mpin', loginMpin2)"
+          (keydown)="onMpinKeyDown($event, 0, 'mpin')" />
+
+        <input
+          #loginMpin2
+          #mpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 1, 'mpin', loginMpin3)"
+          (keydown)="onMpinKeyDown($event, 1, 'mpin', loginMpin1)" />
+
+        <input
+          #loginMpin3
+          #mpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 2, 'mpin', loginMpin4)"
+          (keydown)="onMpinKeyDown($event, 2, 'mpin', loginMpin2)" />
+
+        <input
+          #loginMpin4
+          #mpinInput
+          class="mpin-input"
+          maxlength="1"
+          inputmode="numeric"
+          type="password"
+          (input)="onMpinInput($event, 3, 'mpin')"
+          (keydown)="onMpinKeyDown($event, 3, 'mpin', loginMpin3)" />
+      </div>
+
+      <ion-button
+        fill="clear"
+        expand="block"
+        class="text-btn"
+        (click)="backToMobile()">
+        {{ 'CHANGE_MOBILE' | translate }}
+      </ion-button>
+    </ng-container>
+
+    <!-- WAITING APPROVAL -->
+    <ng-container *ngIf="step === 'waiting-approval'">
+      <div class="waiting-box">
+        <h3>{{ 'WAITING_APPROVAL' | translate }}</h3>
+        <p>{{ 'REQUEST_SUBMITTED' | translate }}</p>
+        <p>{{ 'WAIT_ADMIN_APPROVAL' | translate }}</p>
+
+        <ion-button
+          fill="clear"
+          expand="block"
+          class="text-btn"
+          (click)="backToMobile()">
+          {{ 'BACK' | translate }}
+        </ion-button>
+      </div>
+    </ng-container>
+
+  </div>
+</ion-content>

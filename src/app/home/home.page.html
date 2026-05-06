@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="success">
+
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class="ion-no-padding">
+      {{ 'HELLO' | translate }} {{ customerShopName }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Fruits & Vegetables Card -->
+  <ion-card (click)="goToProducts()">
+
+    <img src="assets/fruits_veg_home.png">
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ 'FRUITS_VEGETABLES' | translate }}
+      </ion-card-title>
+    </ion-card-header>
+
+  </ion-card>
+
+</ion-content>
+
+<ion-footer>
+  <ion-tab-bar>
+
+    <ion-tab-button>
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>
+        {{ 'HOME' | translate }}
+      </ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-footer>

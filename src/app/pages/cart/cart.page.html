@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar class="cart-header">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      {{ 'MY_FV_CART' | translate }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="has-fixed-footer">
+
+  <div class="cart-page page-scroll-with-footer">
+
+    <!-- Category Bar -->
+    <div class="category-bar">
+
+      <span>
+        {{ 'FRUITS_VEGETABLES' | translate }}
+      </span>
+
+      <ion-button
+        size="small"
+        class="add-more-btn"
+        (click)="addMoreItems()">
+
+        {{ 'ADD_MORE' | translate }}
+
+      </ion-button>
+
+    </div>
+
+    <!-- Cart Item Count -->
+    <div class="items-count">
+
+      {{ 'ITEMS_IN_CART' | translate }}
+      ({{ cartItems.length }})
+
+    </div>
+
+    <!-- Cart Items -->
+    <div *ngFor="let item of cartItems" class="cart-item">
+
+      <img [src]="item.imageUrl" class="product-img" />
+
+      <div class="item-details">
+
+        <!-- Product name -->
+        <h3>{{ item.name }}</h3>
+
+        <p>
+          {{ item.minimumOrderQuantity }}
+          {{ 'KG' | translate }}
+        </p>
+
+        <p>
+          ₹{{ item.sellingprice }}/{{ 'KG' | translate }}
+        </p>
+
+        <!-- Quantity -->
+        <div class="quantity-row">
+
+          <ion-button
+            fill="outline"
+            size="small"
+            (click)="decrease(item)">
+            -
+          </ion-button>
+
+          <span class="qty">
+            {{ item.qty }}
+          </span>
+
+          <ion-button
+            fill="outline"
+            size="small"
+            (click)="increase(item)">
+            +
+          </ion-button>
+
+        </div>
+
+        <!-- Total -->
+        <div class="total-row">
+
+          <span class="total-price">
+            ₹{{ (item.sellingprice || 0) * (item.qty || 0) }}
+          </span>
+
+          <span class="total-qty">
+            {{ item.qty }}
+            {{ 'KG' | translate }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="cart-summary-bar app-fixed-footer">
+
+    <div class="total-section">
+
+      <div class="label">
+        {{ 'TOTAL_AMOUNT' | translate }}
+      </div>
+
+      <div class="amount">
+        ₹{{ getTotal() }}
+      </div>
+
+    </div>
+
+    <ion-button
+      class="summary-btn"
+      (click)="viewSummary()">
+
+      {{ 'VIEW_SUMMARY' | translate }}
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

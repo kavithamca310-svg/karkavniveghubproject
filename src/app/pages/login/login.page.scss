@@ -1,0 +1,167 @@
+.login-header ion-toolbar {
+  --background: #ffffff;
+  --min-height: 52px;
+  --padding-start: 10px;
+  --padding-end: 8px;
+}
+
+.login-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #202124;
+}
+
+.close-btn {
+  --color: #5f6368;
+  margin: 0;
+}
+
+.close-btn ion-icon {
+  font-size: 20px;
+}
+
+.login-content {
+  --background: #f7f8f7;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 8px;
+  --padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.login-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  border: 1px solid #ecefec;
+}
+
+.mobile-field {
+  --background: #f8faf8;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  --min-height: 50px;
+  border: 1px solid #e2e8e2;
+  border-radius: 14px;
+  margin: 0;
+}
+
+.mobile-field ion-input {
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --padding-start: 6px;
+  --padding-end: 0;
+  --placeholder-color: #a0a7b0;
+  --color: #202124;
+  font-size: 14px;
+}
+
+.country-code {
+  font-size: 14px;
+  font-weight: 800;
+  color: #202124;
+  margin-right: 6px;
+}
+
+.readonly-field {
+  --background: #f3f4f6;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5f6368;
+  margin-top: 2px;
+}
+
+.confirm-title {
+  margin-top: 4px;
+}
+
+.mpin-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mpin-input {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #dfe3e8;
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  outline: none;
+  transition: 0.18s ease;
+}
+
+.mpin-input:focus {
+  border-color: #34c759;
+  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.12);
+}
+
+.primary-btn {
+  --background: #34c759;
+  --background-hover: #34c759;
+  --background-focused: #34c759;
+  --background-activated: #34c759;
+  --border-radius: 14px;
+  --box-shadow: none;
+  height: 46px;
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.text-btn {
+  --color: #5f6368;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.waiting-box {
+  text-align: center;
+  padding: 8px 4px 2px;
+}
+
+.waiting-box h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #a16207;
+}
+
+.waiting-box p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.45;
+}
+
+@media (max-width: 360px) {
+  .login-card {
+    padding: 12px 10px;
+    gap: 10px;
+  }
+
+  .mpin-boxes {
+    gap: 6px;
+  }
+
+  .mpin-input {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+    border-radius: 12px;
+  }
+}

@@ -1,0 +1,221 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Global styles applied to the entire app.
+ * Handles Ionic core styles + mobile safe-area layout.
+ */
+
+/* ---------------------------------------------------------
+   Ionic Core CSS
+--------------------------------------------------------- */
+
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for Ionic apps */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional Ionic utilities */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* ---------------------------------------------------------
+   Dark Mode (system controlled)
+--------------------------------------------------------- */
+
+/*@import "@ionic/angular/css/palettes/dark.system.css";*/
+
+/* ---------------------------------------------------------
+   GLOBAL MOBILE LAYOUT VARIABLES
+--------------------------------------------------------- */
+
+:root {
+  --app-side-padding: 12px;
+  --app-toolbar-height: 56px;
+  --app-footer-height: 56px;
+  --app-card-radius: 14px;
+  --app-background: #f7f7f7;
+}
+
+/* ---------------------------------------------------------
+   GLOBAL APP BACKGROUND
+--------------------------------------------------------- */
+
+ion-app,
+ion-content {
+  --background: var(--app-background);
+}
+
+/* ---------------------------------------------------------
+   HEADER / TOOLBAR SAFE AREA
+--------------------------------------------------------- */
+
+ion-header {
+  --padding-top: env(safe-area-inset-top);
+  --padding-start: var(--app-side-padding);
+  --padding-end: var(--app-side-padding);
+  --min-height: calc(var(--app-toolbar-height) + env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+}
+
+/* ---------------------------------------------------------
+   CONTENT SAFE AREA
+--------------------------------------------------------- */
+
+ion-content {
+  --padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* scroll container fix */
+ion-content::part(scroll) {
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   FOOTER SAFE AREA
+--------------------------------------------------------- */
+
+ion-footer {
+  --padding-bottom: env(safe-area-inset-bottom);
+  --padding-start: var(--app-side-padding);
+  --padding-end: var(--app-side-padding);
+  --min-height: calc(var(--app-footer-height) + env(safe-area-inset-bottom));
+}
+
+/* ---------------------------------------------------------
+   STANDARD PAGE CONTAINER
+--------------------------------------------------------- */
+
+.app-page {
+  padding: 12px;
+}
+
+/* ---------------------------------------------------------
+   STANDARD CARD STYLE
+--------------------------------------------------------- */
+
+.app-card,
+ion-card.app-card {
+  margin: 0 0 12px 0;
+  border-radius: var(--app-card-radius);
+  box-shadow: none;
+  border: 1px solid #ececec;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------
+   STANDARD SECTION SPACING
+--------------------------------------------------------- */
+
+.app-section {
+  margin-bottom: 12px;
+}
+
+/* ---------------------------------------------------------
+   TITLE ROW
+--------------------------------------------------------- */
+
+.app-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------------
+   SEARCH BAR ROW
+--------------------------------------------------------- */
+
+.app-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.app-search-row {
+  flex: 1;
+  --box-shadow: none;
+  --border-radius: 12px;
+}
+ion-searchbar {
+  --color: #000;
+  --placeholder-color: #666;
+}
+/* ---------------------------------------------------------
+   FIXED FOOTER PAGES (cart, checkout)
+--------------------------------------------------------- */
+
+.has-fixed-footer::part(scroll) {
+  padding-bottom: calc(70px + env(safe-area-inset-bottom));
+}
+
+/* ---------------------------------------------------------
+   MODAL STYLING (Pending Order Modal)
+--------------------------------------------------------- */
+
+/* Make modal full screen */
+ion-modal.pending-order-modal {
+  --width: 100%;
+  --height: 100%;
+  --border-radius: 0;
+  --background: transparent;
+}
+
+/* modal backdrop */
+ion-modal.pending-order-modal::part(backdrop) {
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 1;
+}
+
+/* modal content center alignment */
+ion-modal.pending-order-modal::part(content) {
+  background: transparent;
+  box-shadow: none;
+
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* modal card */
+ion-modal.pending-order-modal .pending-card {
+  width: min(420px, 92vw);
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* ---------------------------------------------------------
+   GENERAL COMPONENT FIXES
+--------------------------------------------------------- */
+
+ion-button,
+ion-item,
+ion-segment,
+ion-searchbar {
+  box-sizing: border-box;
+}
+input,
+ion-textarea {
+  --color: #000 !important;
+}
+/* Prevent elements touching screen edges */
+ion-toolbar,
+ion-content,
+ion-footer {
+  --padding-start: var(--app-side-padding);
+  --padding-end: var(--app-side-padding);
+}

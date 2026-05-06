@@ -1,0 +1,204 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="details-toolbar">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      {{ 'ORDER_DETAILS' | translate }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="details-content">
+
+  <div
+    *ngIf="order; else stateBlock"
+    class="details-wrapper">
+
+    <!-- Order Number -->
+    <ion-card class="top-info-card">
+
+      <ion-item lines="none" class="top-info-item">
+
+        <ion-label>
+          {{ 'ORDER_NUMBER' | translate }}
+        </ion-label>
+
+        <ion-note slot="end">
+          {{ orderNumber }}
+        </ion-note>
+
+      </ion-item>
+
+    </ion-card>
+
+    <!-- Order Mode -->
+    <ion-card class="top-info-card">
+
+      <ion-item lines="none" class="top-info-item">
+
+        <ion-label>
+          {{ 'ORDER_MODE' | translate }}
+        </ion-label>
+
+        <ion-note slot="end">
+          {{ orderMode }}
+        </ion-note>
+
+      </ion-item>
+
+    </ion-card>
+
+    <!-- Total Quantity -->
+    <ion-card class="top-info-card">
+
+      <ion-item lines="none" class="top-info-item">
+
+        <ion-label>
+          {{ 'TOTAL_QUANTITY' | translate }}
+        </ion-label>
+
+        <ion-note slot="end">
+          {{ getTotalQuantity() }}
+        </ion-note>
+
+      </ion-item>
+
+    </ion-card>
+
+    <!-- Order Summary -->
+    <ion-card class="section-card">
+
+      <div class="section-header">
+        {{ 'ORDER_SUMMARY' | translate }}
+      </div>
+
+      <ion-list lines="none" class="summary-list">
+
+        <ion-item class="total-item">
+
+          <ion-label>
+            {{ 'SUB_TOTAL' | translate }}
+          </ion-label>
+
+          <ion-note slot="end">
+            ₹{{ formatAmount(totalAmount) }}
+          </ion-note>
+
+        </ion-item>
+
+        <ion-item class="total-item">
+
+          <ion-label>
+            {{ 'DELIVERY_CHARGES' | translate }}
+          </ion-label>
+
+          <ion-note slot="end">
+            ₹{{ formatAmount(deliveryCharge) }}
+          </ion-note>
+
+        </ion-item>
+
+        <ion-item class="total-item">
+
+          <ion-label>
+            {{ 'TOTAL' | translate }}
+          </ion-label>
+
+          <ion-note slot="end">
+            ₹{{ formatAmount(totalAmount + deliveryCharge) }}
+          </ion-note>
+
+        </ion-item>
+
+      </ion-list>
+
+    </ion-card>
+
+    <!-- Order Items -->
+    <ion-card class="section-card">
+
+      <div class="section-header">
+        {{ 'ORDER_ITEMS' | translate }}
+      </div>
+
+      <ion-list lines="full" class="items-list">
+
+        <ion-item
+          *ngFor="let item of items; trackBy: trackByProduct"
+          class="item-row">
+
+          <ion-thumbnail
+            slot="start"
+            class="product-thumb">
+
+            <img
+              [src]="item.imageUrl"
+              [alt]="item.name" />
+
+          </ion-thumbnail>
+
+          <ion-label class="product-label">
+
+            <h2>{{ item.name }}</h2>
+
+            <p class="qty">
+              {{ getItemQuantity(item.qty) }}
+            </p>
+
+            <p class="rate">
+              {{ getItemRateText(item.qty, item.sellingprice) }}
+            </p>
+
+            <p class="min-order">
+
+              {{ 'MIN_ORDER_QTY' | translate }}:
+              {{ item.minimumOrderQuantity }}
+
+            </p>
+
+          </ion-label>
+
+          <ion-note
+            slot="end"
+            class="item-total">
+
+            ₹{{ formatAmount(item.subTotal) }}
+
+          </ion-note>
+
+        </ion-item>
+
+      </ion-list>
+
+    </ion-card>
+
+    <div class="bottom-space"></div>
+
+  </div>
+
+  <!-- Empty / Loading -->
+  <ng-template #stateBlock>
+
+    <div
+      class="empty-state"
+      *ngIf="isLoading">
+
+      {{ 'LOADING_ORDER_DETAILS' | translate }}
+
+    </div>
+
+    <div
+      class="empty-state"
+      *ngIf="!isLoading">
+
+      {{ 'ORDER_DETAILS_NOT_FOUND' | translate }}
+
+    </div>
+
+  </ng-template>
+
+</ion-content>

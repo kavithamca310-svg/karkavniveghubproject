@@ -1,0 +1,35 @@
+<ion-content class="ion-padding">
+
+  <div style="text-align:center; margin-top: 40%;">
+
+    <!-- Waiting Icon -->
+    <ion-icon
+      name="time-outline"
+      size="large"
+      color="warning">
+    </ion-icon>
+
+    <!-- Heading -->
+    <h2>
+      {{ 'WAITING_FOR_APPROVAL' | translate }}
+    </h2>
+
+    <!-- Description -->
+    <p>
+      {{ 'ACCOUNT_CREATED_SUCCESSFULLY' | translate }}
+      {{ 'WAIT_FOR_ADMIN_APPROVAL' | translate }}
+    </p>
+
+    <!-- Logout Button -->
+    <ion-button
+      expand="block"
+      color="danger"
+      (click)="logout()">
+
+      {{ 'LOGOUT' | translate }}
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,266 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="success">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-searchbar
+      [placeholder]="'SEARCH_PRODUCTS' | translate"
+      debounce="500"
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)">
+    </ion-searchbar>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content scroll-y="false" class="has-fixed-footer">
+
+  <div class="maincontainer">
+
+    <!-- Sidebar Categories -->
+    <div class="sidebar">
+      <div
+        *ngFor="let cat of categories"
+        class="category-node"
+        [class.active]="selectedCategory === cat.id"
+        (click)="selectCategory(cat.id)">
+
+        <div class="img-circle circle-img">
+          <img [src]="cat.image" />
+        </div>
+
+        <!-- Dynamic category name -->
+        <p>{{ cat.key | translate }}</p>
+
+      </div>
+    </div>
+
+    <!-- Product Area -->
+    <div class="product-scroll-area">
+
+      <!-- Header -->
+      <div class="right-column-header">
+
+        <div class="order-mode-box">
+
+        <!-- <span class="small-label">
+            {{ 'ORDER_MODE' | translate }}
+          </span>--> 
+
+          <ion-segment [(ngModel)]="selectedOrderMode" color="success">
+
+            <ion-segment-button value="DELIVERY">
+              🚚 {{ 'DELIVERY' | translate }}
+            </ion-segment-button>
+
+            <ion-segment-button value="PICKUP">
+              🏬 {{ 'PICKUP' | translate }}
+            </ion-segment-button>
+
+          </ion-segment>
+
+        </div>
+
+       <!--<div class="filter-link">
+          {{ 'FILTER' | translate }}
+          <ion-icon name="options-outline"></ion-icon>
+        </div>--> 
+
+      </div>
+
+      <!-- Products -->
+      <div class="scroll-container">
+
+        <ion-card *ngFor="let item of products" class="product-card">
+
+          <ion-item lines="none">
+
+            <ion-thumbnail slot="start">
+              <img [src]="item.imageUrl" />
+            </ion-thumbnail>
+
+            <ion-label>
+
+              <h2 class="product-name">{{ item.name }}</h2>
+
+              <p class="min-order">
+                {{ 'MIN_ORDER' | translate }}:
+                {{ item.minimumOrderQuantity }}
+                {{ 'KG' | translate }}
+              </p>
+
+              <h3 class="price-text">
+                ₹{{ item.sellingprice }}/{{ 'KG' | translate }}
+              </h3>
+
+              <div *ngIf="getTotal(item) > 0" class="total-badge">
+                ₹{{ getTotal(item) }}
+              </div>
+
+            </ion-label>
+
+            <div class="stock-warn" *ngIf="getStockErrorText(item.id) as msg">
+              {{ msg }}
+            </div>
+
+            <div slot="end" class="action-box">
+
+              <ion-button
+                *ngIf="(item.qty ?? 0) === 0"
+                class="add-btn"
+                (click)="increase(item)">
+                {{ 'ADD' | translate }}
+              </ion-button>
+
+              <div *ngIf="(item.qty ?? 0) > 0" class="stepper-container">
+
+                <div class="stepper-inner">
+
+                  <ion-button
+                    fill="clear"
+                    [disabled]="hasActiveOrder"
+                    (click)="decrease(item)">
+                    -
+                  </ion-button>
+
+                  <span class="qty-count">{{ item.qty }}</span>
+
+                  <ion-button
+                    fill="clear"
+                    (click)="increase(item)">
+                    +
+                  </ion-button>
+
+                </div>
+
+                <p class="unit-hint">
+                  {{ item.qty }}.0 {{ 'KG' | translate }}
+                </p>
+
+              </div>
+
+            </div>
+
+          </ion-item>
+
+        </ion-card>
+
+        <!-- Infinite Scroll -->
+        <ion-infinite-scroll
+          threshold="100px"
+          (ionInfinite)="loadMoreProducts($event)">
+
+          <ion-infinite-scroll-content
+            loadingSpinner="bubbles"
+            [loadingText]="'LOADING_MORE_PRODUCTS' | translate">
+
+          </ion-infinite-scroll-content>
+
+        </ion-infinite-scroll>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Cart Footer -->
+  <div class="cart-summary-bar app-fixed-footer">
+
+    <div class="total-section">
+      <div class="amount">
+        {{ getItemCount() }}
+        {{ 'ITEMS' | translate }}
+        |
+        ₹{{ getCartTotal() }}
+      </div>
+    </div>
+
+    <ion-button class="summary-btn" (click)="goToCart()">
+      {{ 'VIEW_CART' | translate }}
+    </ion-button>
+
+  </div>
+
+</ion-content>
+
+<!-- Pending Order Modal -->
+<ion-modal
+  [isOpen]="pendingModalOpen"
+  (didDismiss)="closePendingModal()"
+  cssClass="pending-order-modal"
+  [backdropDismiss]="false">
+
+  <ng-template>
+
+    <div class="pending-backdrop">
+
+      <div class="pending-card">
+
+        <h2>
+          {{ 'ORDER_SUCCESSFULLY_PLACED' | translate }}
+        </h2>
+
+        <div class="truck-area">
+          <img
+            src="assets/truck.png"
+            alt="truck"
+            class="truck-img" />
+        </div>
+
+        <div class="pending-info" *ngIf="pendingOrder">
+
+          <div class="row">
+            <span class="label">
+              {{ 'ORDER_ID' | translate }}
+            </span>
+            <span class="value">
+              {{ pendingOrder.orderNumber }}
+            </span>
+          </div>
+
+          <div class="row">
+            <span class="label">
+              {{ 'STATUS' | translate }}
+            </span>
+            <span class="value">
+              {{ pendingOrder.status }}
+            </span>
+          </div>
+
+          <div class="row">
+            <span class="label">
+              {{ 'DELIVERY_DATE' | translate }}
+            </span>
+            <span class="value">
+              {{ pendingOrder.deliveryDate | date:'dd-MMM-yyyy' }}
+            </span>
+          </div>
+
+        </div>
+
+        <div class="btn-row">
+
+          <ion-button
+            class="btn-view"
+            (click)="viewOrder()">
+            {{ 'VIEW_ORDER' | translate }}
+          </ion-button>
+
+          <ion-button
+            class="btn-edit"
+            (click)="editOrder()">
+            {{ 'EDIT_ORDER' | translate }}
+          </ion-button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-template>
+
+</ion-modal>

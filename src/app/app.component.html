@@ -1,0 +1,173 @@
+<ion-app>
+
+  <!-- Side Menu -->
+  <ion-menu
+    *ngIf="loggedIn"
+    contentId="main-content"
+    type="overlay">
+
+    <!-- Menu Header -->
+    <ion-header>
+
+      <ion-toolbar color="success">
+
+        <ion-title>
+          {{ 'HELLO' | translate }} {{ customerShopName }}
+        </ion-title>
+
+      </ion-toolbar>
+
+    </ion-header>
+
+    <!-- Menu Content -->
+    <ion-content>
+
+      <ion-list lines="none">
+
+        <!-- Home -->
+        <ion-menu-toggle autoHide="true">
+
+          <ion-item
+            button
+            menuClose
+            (click)="goHome()">
+
+            <ion-icon
+              slot="start"
+              name="home-outline">
+            </ion-icon>
+
+            <ion-label>
+              {{ 'HOME' | translate }}
+            </ion-label>
+
+          </ion-item>
+
+        </ion-menu-toggle>
+
+        <!-- My Orders -->
+        <ion-menu-toggle autoHide="true">
+
+          <ion-item
+            button
+            menuClose
+            (click)="goOrders()">
+
+            <ion-icon
+              slot="start"
+              name="bag-outline">
+            </ion-icon>
+
+            <ion-label>
+              {{ 'MY_ORDERS' | translate }}
+            </ion-label>
+
+          </ion-item>
+
+        </ion-menu-toggle>
+
+        <!-- My Profile -->
+        <ion-menu-toggle autoHide="true">
+
+          <ion-item
+            button
+            menuClose
+            (click)="goProfile()">
+
+            <ion-icon
+              slot="start"
+              name="person-circle-outline">
+            </ion-icon>
+
+            <ion-label>
+              {{ 'MY_PROFILE' | translate }}
+            </ion-label>
+
+          </ion-item>
+
+        </ion-menu-toggle>
+
+        <!-- Change Language -->
+        <ion-menu-toggle autoHide="true">
+
+          <ion-item
+            button
+            menuClose
+            (click)="changeLanguage()">
+
+            <ion-icon
+              slot="start"
+              name="globe-outline">
+            </ion-icon>
+
+            <ion-label>
+              {{ 'CHANGE_LANGUAGE' | translate }}
+            </ion-label>
+
+          </ion-item>
+
+        </ion-menu-toggle>
+
+        <!-- Logout -->
+        <ion-menu-toggle autoHide="true">
+
+          <ion-item
+            button
+            menuClose
+            (click)="logout()">
+
+            <ion-icon
+              slot="start"
+              name="log-out-outline">
+            </ion-icon>
+
+            <ion-label color="danger">
+              {{ 'LOGOUT' | translate }}
+            </ion-label>
+
+          </ion-item>
+
+        </ion-menu-toggle>
+
+        <!-- Customer Care -->
+        <ion-item
+          lines="none"
+          class="customer-care-item">
+
+          <ion-icon
+            name="call-outline"
+            slot="start"
+            color="success">
+          </ion-icon>
+
+          <ion-label>
+
+            <div class="care-title">
+              {{ 'CUSTOMER_CARE' | translate }}
+            </div>
+
+            <a
+              href="tel:+8124972881"
+              class="care-number">
+
+              +91 8124972881
+
+            </a>
+
+          </ion-label>
+
+        </ion-item>
+
+      </ion-list>
+
+    </ion-content>
+
+  </ion-menu>
+
+  <!-- Loader -->
+  <app-loader></app-loader>
+
+  <!-- Main App Content -->
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+
+</ion-app>

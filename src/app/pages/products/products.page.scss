@@ -1,0 +1,313 @@
+/* ===========================
+   PRODUCTS PAGE FINAL FIX
+   Compact cards + proper stepper
+   =========================== */
+
+/* Search bar */
+ion-searchbar {
+  --placeholder-font-size: 12px;
+  --placeholder-font-weight: 500;
+  --placeholder-color: #666;
+  --background: #ffffff;
+  --border-radius: 10px;
+  width: 100%;
+}
+
+ion-searchbar .searchbar-input {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Main layout */
+.maincontainer {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+   width: 70px;
+  min-width: 70px;
+}
+
+.sidebar .category-node {
+ padding: 8px 2px;
+}
+
+.sidebar .category-node.active {
+  background: #ffffff;
+  border-left: 4px solid #4caf50;
+}
+
+.sidebar .category-node p {
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+/* Sidebar category image */
+.img-circle img {
+   width: 42px;
+  height: 42px;
+}
+
+/* Product area */
+.product-scroll-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+}
+
+.scroll-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 6px 80px 6px;
+}
+
+/* Header */
+.right-column-header {
+   padding: 6px 8px;
+}
+
+/* Product cards */
+.product-card {
+ margin: 0 0 6px 0 !important;
+  border-radius: 10px;
+  border: 1px solid #e4e4e4;
+  box-shadow: none;
+  padding: 2px 0;
+}
+
+.product-card ion-item {
+  --padding-start: 6px;
+  --inner-padding-end: 6px;
+  --min-height: 62px;
+  align-items: center;
+}
+.small-label {
+  font-size: 9px;
+}
+ion-segment-button {
+  font-size: 10px;
+  min-height: 30px;
+}
+/* Small product image */
+.product-card ion-thumbnail {
+  --size: 40px;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  margin-right: 6px;
+}
+
+.product-card ion-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  border-radius: 6px;
+}
+
+/* Product text */
+.product-name {
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 1px;
+}
+
+.min-order,
+.price-text {
+  font-size: 9px !important;
+  line-height: 1.1;
+  margin: 1px 0;
+}
+
+/* Add button */
+.add-btn {
+  --background: #5ca344;
+  --border-radius: 8px;
+  min-width: 48px;
+  height: 26px;
+  font-size: 10px;
+  font-weight: 400;
+  margin: 0;
+}
+ion-label {
+  margin: 0 !important;
+}
+/* Action box */
+.action-box {
+  min-width: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Stepper container */
+.stepper-container {
+   display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 75px;
+}
+
+/* Stepper box */
+/* WORKING FIX FOR + / - BUTTON VISIBILITY */
+
+/* CENTER QTY VALUE PERFECTLY */
+
+/* PERFECT STEPPER LAYOUT: - | 3 | + */
+
+.stepper-inner {
+  display: grid;
+  grid-template-columns: 26px 1fr 26px;
+  width: 84px !important;
+  height: 30px !important;
+
+  border: 1px solid #5ca344;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Buttons */
+.stepper-inner ion-button {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 30px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  --padding-start: 0 !important;
+  --padding-end: 0 !important;
+  --padding-top: 0 !important;
+  --padding-bottom: 0 !important;
+
+  --background: #5ca344 !important;
+  --color: white !important;
+  --border-radius: 0 !important;
+  --box-shadow: none !important;
+}
+
+/* Force full fill */
+.stepper-inner ion-button::part(native) {
+  width: 100% !important;
+  height: 100% !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background: #5ca344 !important;
+  color: white !important;
+
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Quantity center */
+.qty-count {
+  width: 100%;
+  height: 100%;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #111;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: #fff;
+}
+/* KG hint */
+.unit-hint {
+  margin-top: 2px;
+  font-size: 9px;
+  color: #2563eb;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Stock warning */
+.stock-warn {
+  font-size: 8px;
+  margin-top: 1px;
+}
+
+/* Footer */
+.cart-summary-bar {
+   padding: 8px 10px;
+}
+
+.summary-btn {
+   height: 36px;
+  font-size: 12px;
+}
+
+.total-section .amount {
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+   .product-card ion-item {
+    --min-height: 58px;
+  }
+
+  .product-card ion-thumbnail {
+    --size: 36px;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .product-name {
+    font-size: 10px !important;
+  }
+
+  .min-order,
+  .price-text {
+    font-size: 8px !important;
+  }
+
+  .stepper-inner {
+    width: 68px;
+    height: 24px;
+  }
+
+  .stepper-inner ion-button {
+    --min-width: 20px;
+    font-size: 13px;
+  }
+
+  .qty-count {
+    font-size: 10px;
+  }
+
+  .img-circle img {
+    width: 38px;
+    height: 38px;
+  }
+}

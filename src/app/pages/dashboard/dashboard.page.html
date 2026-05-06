@@ -1,0 +1,135 @@
+<ion-header>
+  <ion-toolbar class="top-toolbar">
+    <ion-searchbar
+      [placeholder]="'SEARCH_PRODUCTS' | translate"
+      debounce="400"
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)">
+    </ion-searchbar>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="login-btn" (click)="openLogin()">
+        {{ 'LOGIN' | translate }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading && page === 0" class="loading-box">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- Location -->
+ <!-- <div class="location-bar">
+    📍 {{ 'LOCATION_CITY' | translate }}
+  </div>-->
+
+  <!-- Order Mode -->
+  <div class="order-mode">
+
+   <!-- <span>{{ 'ORDER_MODE' | translate }}</span>-->
+
+    <ion-segment [(ngModel)]="orderMode">
+
+      <ion-segment-button value="delivery">
+        {{ 'DELIVERY' | translate }}
+      </ion-segment-button>
+
+      <ion-segment-button value="pickup">
+        {{ 'PICKUP' | translate }}
+      </ion-segment-button>
+
+    </ion-segment>
+
+  </div>
+
+  <!-- Product List -->
+  <!-- =========================
+     DASHBOARD HTML APK FIX
+     Replace only product card section
+========================= -->
+
+<div class="product-panel">
+
+  <ion-card *ngFor="let item of products" class="product-card">
+
+    <ion-item lines="none">
+
+      <!-- Custom thumbnail instead of ion-thumbnail -->
+      <div class="product-thumb" slot="start">
+        <img [src]="item.imageUrl" />
+      </div>
+
+      <ion-label>
+
+        <h2>{{ item.name }}</h2>
+
+        <p>
+          {{ item.minimumOrderQuantity }}
+          {{ 'KG' | translate }}
+        </p>
+
+        <h3>
+          ₹{{ item.sellingprice }}/{{ 'KG' | translate }}
+        </h3>
+
+        <div *ngIf="getTotal(item) > 0" class="total">
+          ₹{{ getTotal(item) }}
+        </div>
+
+      </ion-label>
+
+      <div class="action-area">
+
+        <!-- Add Button -->
+        <ion-button
+          *ngIf="(item.qty ?? 0) === 0"
+          class="add-btn"
+          (click)="increase(item)">
+          {{ 'ADD' | translate }}
+        </ion-button>
+
+        <!-- Stepper -->
+        <div
+          *ngIf="(item.qty ?? 0) > 0"
+          class="stepper">
+
+          <ion-button
+            fill="clear"
+            (click)="decrease(item)">
+            −
+          </ion-button>
+
+          <span>{{ item.qty }}</span>
+
+          <ion-button
+            fill="clear"
+            (click)="increase(item)">
+            +
+          </ion-button>
+
+        </div>
+
+      </div>
+
+    </ion-item>
+
+  </ion-card>
+
+</div>
+
+  <!-- Infinite Scroll -->
+  <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMore($event)">
+
+    <ion-infinite-scroll-content
+      loadingSpinner="bubbles"
+      [loadingText]="'LOADING_MORE_PRODUCTS' | translate">
+
+    </ion-infinite-scroll-content>
+
+  </ion-infinite-scroll>
+
+</ion-content>

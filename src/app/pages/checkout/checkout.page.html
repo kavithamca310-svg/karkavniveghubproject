@@ -1,0 +1,175 @@
+<ion-header>
+  <ion-toolbar class="checkout-header">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/cart"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      {{ 'CHECKOUT' | translate }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="has-fixed-footer">
+
+  <div class="checkout-page page-scroll-with-footer">
+
+    <!-- Category Section -->
+    <div class="category-section">
+
+      <h2>
+        {{ 'FRUITS_VEGETABLES' | translate }}
+      </h2>
+
+      <ng-container *ngIf="orderMode === 'DELIVERY'">
+        🚚 {{ 'DELIVERY_MODE_MESSAGE' | translate }}
+      </ng-container>
+
+      <ng-container *ngIf="orderMode === 'PICKUP'">
+        🏬 {{ 'PICKUP_MODE_MESSAGE' | translate }}
+      </ng-container>
+
+    </div>
+
+    <!-- Price Section -->
+    <div class="price-section">
+
+      <div class="price-row">
+        <span>{{ 'ORDER_VALUE' | translate }}</span>
+        <span>₹ {{ oderAmountValue }}</span>
+      </div>
+
+      <div class="price-row">
+        <span>{{ 'TOTAL_QUANTITY' | translate }}</span>
+        <span>{{ cartService.getTotalQuantity() }} {{ 'KG' | translate }}</span>
+      </div>
+
+      <div
+        *ngIf="cartService.getRemainingQty() > 0"
+        class="qty-warning">
+
+        {{ 'ADD_MORE_TO_ORDER' | translate:{
+          qty: cartService.getRemainingQty()
+        } }}
+
+      </div>
+
+      <div class="price-row">
+        <span>{{ 'DELIVERY_CHARGE' | translate }}</span>
+
+        <span>
+          <span *ngIf="deliveryCharge > 0">
+            ₹ {{ deliveryCharge }}
+          </span>
+
+          <span
+            class="free"
+            *ngIf="deliveryCharge === 0">
+
+            {{ 'FREE' | translate }}
+
+          </span>
+        </span>
+
+      </div>
+
+      <div class="price-row total">
+
+        <span>
+          {{ 'TOTAL_AMOUNT_PAYABLE' | translate }}
+        </span>
+
+        <span class="total-amount">
+          ₹ {{ finalAmount }}
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- Slot Section -->
+    <div class="slot-section">
+
+      <h3>
+        {{ 'SLOT_TIMINGS' | translate }}
+      </h3>
+
+      <div class="slot-card selected">
+
+        <span>
+          {{ 'DELIVERY_SLOT' | translate }}
+        </span>
+
+        <span class="available">
+          {{ 'AVAILABLE' | translate }} ✔
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- Payment -->
+    <div class="payment-section">
+
+      <h3>
+        {{ 'PAYMENT_METHOD' | translate }}
+        <span class="req">*</span>
+      </h3>
+
+      <ion-radio-group
+        [(ngModel)]="paymentMethod"
+        name="paymentMethod">
+
+        <ion-item>
+
+          <ion-label>
+            {{ 'UPI_SCAN' | translate }}
+          </ion-label>
+
+          <ion-radio
+            slot="end"
+            value="UPI">
+          </ion-radio>
+
+        </ion-item>
+
+        <ion-item>
+
+          <ion-label>
+            {{ 'CASH' | translate }}
+          </ion-label>
+
+          <ion-radio
+            slot="end"
+            value="CASH">
+          </ion-radio>
+
+        </ion-item>
+
+      </ion-radio-group>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="place-order-bar app-fixed-footer">
+
+    <div class="amount-left">
+      ₹ {{ finalAmount }}
+    </div>
+
+    <ion-button
+      class="place-order-btn"
+      [disabled]="cartService.getTotalQuantity() < 25 || !paymentMethod"
+      (click)="placeOrder()">
+
+      {{ 'PLACE_ORDER' | translate }} →
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

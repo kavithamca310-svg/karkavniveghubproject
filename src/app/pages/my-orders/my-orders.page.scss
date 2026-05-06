@@ -1,0 +1,149 @@
+:host {
+  --theme-green: #63ab3d;
+  --page-bg: #f5f5f5;
+  --text-light: #8f8f8f;
+  --text-dark: #1d1d1d;
+  --border-light: #e7e7e7;
+}
+
+.orders-toolbar {
+  --background: var(--theme-green);
+  --color: #fff;
+  --min-height: 82px;
+}
+
+ion-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.orders-content {
+  --background: var(--page-bg);
+}
+
+.orders-wrapper {
+  padding: 12px 10px 20px;
+}
+
+.order-card {
+  margin: 0 0 16px 0;
+  border-radius: 16px;
+  box-shadow: none;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-bottom: 1px solid #ececec;
+}
+
+.status-chip {
+  background: var(--theme-green);
+  color: #fff;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 170px;
+}
+
+.amount-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+}
+
+.amount-box ion-icon {
+  font-size: 24px;
+}
+
+.order-card-content {
+  padding: 16px 14px 14px;
+}
+
+.details-grid,
+.action-grid {
+  padding: 0;
+}
+
+.info-item {
+  margin-bottom: 12px;
+}
+
+.label {
+  font-size: 15px;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.value {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.paid-text {
+  color: #4c9a34;
+}
+
+.pending-text {
+  color: #cc8400;
+}
+
+.action-grid {
+  margin-top: 8px;
+}
+
+.outline-action-btn {
+  --color: var(--theme-green);
+  --border-color: var(--theme-green);
+  --border-width: 2px;
+  --border-style: solid;
+  --border-radius: 0;
+  height: 54px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.empty-state {
+  text-align: center;
+  color: #666;
+  font-size: 16px;
+  padding: 40px 20px;
+}
+
+@media (max-width: 420px) {
+  ion-title {
+    font-size: 20px;
+  }
+
+  .status-chip {
+    min-width: 145px;
+    font-size: 13px;
+    padding: 11px 12px;
+  }
+
+  .amount-box {
+    font-size: 18px;
+  }
+
+  .label {
+    font-size: 14px;
+  }
+
+  .value {
+    font-size: 15px;
+  }
+
+  .outline-action-btn {
+    font-size: 14px;
+  }
+}

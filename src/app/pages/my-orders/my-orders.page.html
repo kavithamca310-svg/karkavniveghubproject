@@ -1,0 +1,225 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="orders-toolbar">
+
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/home"
+        text="">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      {{ 'MY_ORDERS' | translate }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="orders-content">
+
+  <!-- Orders List -->
+  <div
+    class="orders-wrapper"
+    *ngIf="!isLoading && orders.length > 0">
+
+    <ion-card
+      class="order-card"
+      *ngFor="let order of orders">
+
+      <!-- Top Row -->
+      <div class="card-top-row">
+
+        <div class="status-chip">
+
+          {{
+            order.status === 'DELIVERED'
+              ? ('ORDER_DELIVERED' | translate)
+              : ('ORDER_DISPATCHED' | translate)
+          }}
+
+        </div>
+
+        <div class="amount-box">
+          <ion-icon name="basket-outline"></ion-icon>
+          <span>
+            ₹ {{ formatAmount(getTotalAmount(order)) }}
+          </span>
+        </div>
+
+      </div>
+
+      <ion-card-content class="order-card-content">
+
+        <!-- Order Details -->
+        <ion-grid class="details-grid">
+
+          <!-- Order Number + Delivery -->
+          <ion-row>
+
+            <ion-col size="6">
+              <div class="info-item">
+
+                <div class="label">
+                  {{ 'ORDER_NO' | translate }}
+                </div>
+
+                <div class="value">
+                  {{ order.orderNumber }}
+                </div>
+
+              </div>
+            </ion-col>
+
+            <ion-col size="6" class="ion-text-end">
+              <div class="info-item">
+
+                <div class="label">
+                  {{ 'DELIVERY' | translate }}
+                </div>
+
+                <div class="value">
+                  {{ formatDate(order.deliveryDate) }}
+                </div>
+
+              </div>
+            </ion-col>
+
+          </ion-row>
+
+          <!-- Ordered Date + Time -->
+          <ion-row>
+
+            <ion-col size="6">
+              <div class="info-item">
+
+                <div class="label">
+                  {{ 'ORDERED' | translate }}
+                </div>
+
+                <div class="value">
+                  {{ formatDate(order.orderedDate) }}
+                </div>
+
+              </div>
+            </ion-col>
+
+            <ion-col size="6" class="ion-text-end">
+              <div class="info-item">
+
+                <div class="label">
+                  {{ 'TIME' | translate }}
+                </div>
+
+                <div class="value">
+                  {{ getDeliveryTime() }}
+                </div>
+
+              </div>
+            </ion-col>
+
+          </ion-row>
+
+          <!-- Payment + Mode -->
+          <ion-row>
+
+            <ion-col size="6">
+              <div class="info-item">
+
+                <div class="label">
+                  {{ 'PAYMENT' | translate }}
+                </div>
+
+                <div
+                  class="value"
+                  [ngClass]="{
+                    'paid-text': order.paymentStatus === 'PAID',
+                    'pending-text': order.paymentStatus !== 'PAID'
+                  }">
+
+                  {{
+                    order.paymentStatus || ('PENDING' | translate)
+                  }}
+
+                </div>
+
+              </div>
+            </ion-col>
+
+            <ion-col size="6" class="ion-text-end">
+              <div class="info-item">
+
+                <div class="label">
+                  {{ 'MODE' | translate }}
+                </div>
+
+                <div class="value">
+                  {{ order.orderMode }}
+                </div>
+
+              </div>
+            </ion-col>
+
+          </ion-row>
+
+        </ion-grid>
+
+        <!-- Actions -->
+        <ion-grid class="action-grid">
+
+          <ion-row>
+
+            <ion-col size="6">
+
+              <ion-button
+                expand="block"
+                class="outline-action-btn"
+                (click)="printInvoice(order)">
+
+                {{ 'VIEW_INVOICE' | translate }}
+
+              </ion-button>
+
+            </ion-col>
+
+            <ion-col size="6">
+
+              <ion-button
+                expand="block"
+                class="outline-action-btn"
+                (click)="viewDetailedOrder(order)">
+
+                {{ 'VIEW_ORDER' | translate }}
+
+              </ion-button>
+
+            </ion-col>
+
+          </ion-row>
+
+        </ion-grid>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+  <!-- Empty State -->
+  <div
+    class="empty-state"
+    *ngIf="!isLoading && orders.length === 0">
+
+    {{ 'NO_ORDERS_FOUND' | translate }}
+
+  </div>
+
+  <!-- Loading -->
+  <div
+    class="empty-state"
+    *ngIf="isLoading">
+
+    {{ 'LOADING_ORDERS' | translate }}
+
+  </div>
+
+</ion-content>

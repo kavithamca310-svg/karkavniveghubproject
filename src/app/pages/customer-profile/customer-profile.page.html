@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-title>
+      {{ 'COMPLETE_PROFILE' | translate }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form [formGroup]="profileForm">
+
+    <!-- Customer Name -->
+    <ion-item>
+
+      <ion-label position="stacked">
+        {{ 'CUSTOMER_NAME' | translate }}
+      </ion-label>
+
+      <ion-input
+        formControlName="customerName">
+      </ion-input>
+
+    </ion-item>
+
+    <!-- Mobile Number -->
+    <ion-item>
+
+      <ion-label position="stacked">
+        {{ 'MOBILE_NUMBER' | translate }}
+      </ion-label>
+
+      <ion-input
+        formControlName="mobileNumber"
+        readonly>
+      </ion-input>
+
+    </ion-item>
+
+    <!-- Shop Name -->
+    <ion-item>
+
+      <ion-label position="stacked">
+        {{ 'SHOP_NAME' | translate }}
+      </ion-label>
+
+      <ion-input
+        formControlName="shopName">
+      </ion-input>
+
+    </ion-item>
+
+    <!-- Address -->
+    <ion-item>
+
+      <ion-label position="stacked">
+        {{ 'ADDRESS' | translate }}
+      </ion-label>
+
+      <ion-textarea
+        formControlName="address">
+      </ion-textarea>
+
+    </ion-item>
+
+    <!-- Submit Button -->
+    <ion-button
+      expand="block"
+      class="ion-margin-top"
+      (click)="submitProfile()">
+
+      {{ 'SUBMIT' | translate }}
+
+    </ion-button>
+
+  </form>
+
+</ion-content>

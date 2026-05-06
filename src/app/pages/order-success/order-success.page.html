@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+
+  <ion-toolbar class="details-toolbar">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      {{ 'ORDER_CONFIRMATION' | translate }}
+    </ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="success-container">
+
+  <div class="success-box">
+
+    <!-- Success Icon -->
+    <div class="success-icon">
+      ✔
+    </div>
+
+    <!-- Heading -->
+    <h2>
+      {{ 'ORDER_CONFIRMED' | translate }}
+    </h2>
+
+    <!-- Order ID -->
+    <p class="order-id">
+      {{ 'ID' | translate }} {{ orderId }}
+    </p>
+
+    <!-- Success Message -->
+    <p class="sub-text">
+      {{ 'ORDER_SUCCESSFULLY_PLACED' | translate }}
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+
+      <ion-button
+        fill="outline"
+        (click)="payOnline()">
+
+        {{ 'PAY_ONLINE' | translate }}
+
+      </ion-button>
+
+      <ion-button
+        fill="outline"
+        (click)="goToOrders()">
+
+        {{ 'MY_ORDERS' | translate }}
+
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>
